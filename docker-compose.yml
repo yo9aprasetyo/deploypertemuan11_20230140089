@@ -1,0 +1,39 @@
+version: '3.8'
+
+services:
+  db-workspace:
+    image: postgres:17
+    container_name: postgres-final
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: admin
+      POSTGRES_DB: deploy_P11
+    ports:
+      - "5433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    networks:
+      - p11-network
+
+  spring-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: web-pertemuan11
+    ports:
+      - "8080:8080"
+    environment:
+      - SPRING_DATASOURCE_URL=jdbc:postgresql://db-workspace:5432/deploy_P11
+      - SPRING_DATASOURCE_USERNAME=postgres
+      - SPRING_DATASOURCE_PASSWORD=admin
+    depends_on:
+      - db-workspace
+    networks:
+      - p11-network
+
+volumes:
+  pgdata:
+
+networks:
+  p11-network:
+    driver: bridge
