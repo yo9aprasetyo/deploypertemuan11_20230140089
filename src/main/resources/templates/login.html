@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Pertemuan 11</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-[#f8f9fa] text-slate-800 antialiased min-h-screen flex items-center justify-center p-6">
+
+<div class="bg-white rounded-2xl border border-slate-200/90 shadow-xs w-full max-w-md overflow-hidden">
+
+    <div class="bg-gradient-to-br from-slate-900 to-slate-800 p-8 text-center relative">
+        <div class="space-y-1.5 relative z-10">
+            <div class="w-10 h-10 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center text-white mx-auto mb-3 backdrop-blur-xs">
+                <i data-lucide="key-round" class="w-5 h-5 text-slate-200"></i>
+            </div>
+            <h2 class="text-xl font-bold tracking-tight text-slate-50">Selamat Datang</h2>
+            <p class="text-xs text-slate-400">Silakan masukkan data valid untuk mengakses sistem.</p>
+        </div>
+        <div class="absolute inset-0 bg-radial from-white/5 to-transparent pointer-events-none"></div>
+    </div>
+
+    <div class="p-8 space-y-5 bg-white">
+
+        <div th:if="${param.error}" class="flex gap-3 p-4 rounded-xl bg-red-50 border border-red-200 text-red-800 text-xs font-medium transition duration-150 animate-fade-in">
+            <i data-lucide="alert-circle" class="w-4 h-4 shrink-0 text-red-500"></i>
+            <span>Username atau password salah! Mohon periksa kembali.</span>
+        </div>
+
+        <div th:if="${param.logout}" class="flex gap-3 p-4 rounded-xl bg-slate-100 border border-slate-300/80 text-slate-800 text-xs font-medium transition duration-150">
+            <i data-lucide="check-circle" class="w-4 h-4 shrink-0 text-slate-600"></i>
+            <span>Sesi berhasil diakhiri. Anda telah aman keluar.</span>
+        </div>
+
+        <form th:action="@{/login}" method="POST" class="space-y-4">
+
+            <div class="space-y-1.5">
+                <label class="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Username</label>
+                <div class="relative flex items-center">
+                    <div class="absolute left-4 text-slate-400 pointer-events-none">
+                        <i data-lucide="user" class="w-4 h-4"></i>
+                    </div>
+                    <input type="text" name="username" required autocomplete="username"
+                           class="w-full pl-11 pr-4 py-3 rounded-xl bg-slate-100/80 border border-slate-300/80 text-sm font-semibold text-slate-800 placeholder-slate-400 focus:outline-none focus:bg-slate-100 focus:border-slate-400 focus:ring-1 focus:ring-slate-400 transition duration-150"
+                           placeholder="Masukkan username anda">
+                </div>
+            </div>
+
+            <div class="space-y-1.5">
+                <label class="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Password</label>
+                <div class="relative flex items-center">
+                    <div class="absolute left-4 text-slate-400 pointer-events-none">
+                        <i data-lucide="lock" class="w-4 h-4"></i>
+                    </div>
+                    <input type="password" name="password" required autocomplete="current-password"
+                           class="w-full pl-11 pr-4 py-3 rounded-xl bg-slate-100/80 border border-slate-300/80 text-sm font-semibold text-slate-800 placeholder-slate-400 focus:outline-none focus:bg-slate-100 focus:border-slate-400 focus:ring-1 focus:ring-slate-400 transition duration-150"
+                           placeholder="••••••••">
+                </div>
+            </div>
+
+            <button type="submit" class="w-full bg-slate-900 text-white font-semibold text-sm py-3 px-4 rounded-xl hover:bg-slate-800 focus:ring-2 focus:ring-slate-900/20 active:scale-[0.98] transition duration-150 shadow-xs cursor-pointer mt-2">
+                Masuk ke Workspace
+            </button>
+        </form>
+
+        <div class="border-t border-slate-100 pt-4 text-center">
+            <p class="text-xs text-slate-500 font-medium">
+                Belum memiliki akun ?
+                <a th:href="@{/register}" class="text-slate-900 font-bold hover:underline ml-1">Daftar sekarang</a>
+            </p>
+        </div>
+
+    </div>
+</div>
+
+<script>
+    lucide.createIcons();
+</script>
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Home - Pertemuan 11</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-white text-slate-800 antialiased min-h-screen flex items-center justify-center p-8 lg:p-12">
+
+<main class="max-w-4xl w-full space-y-4">
+
+    <div class="flex justify-end px-1">
+        <form th:action="@{/logout}" method="POST">
+            <button type="submit" class="flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-medium text-slate-600 bg-white border border-slate-200 hover:bg-slate-50 hover:text-slate-900 hover:border-slate-300 transition duration-150 shadow-2xs cursor-pointer">
+                <i data-lucide="log-out" class="w-3.5 h-3.5 text-slate-400"></i>
+                Sign Out
+            </button>
+        </form>
+    </div>
+
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+
+        <div class="bg-gradient-to-br from-slate-900 to-slate-800 p-8 lg:p-10 text-white relative">
+            <div class="space-y-1.5 relative z-10">
+                <span class="text-[10px] font-bold tracking-widest text-slate-400 uppercase block"> Informasi hari ini </span>
+                <h1 class="text-2xl lg:text-3xl font-bold tracking-tight text-slate-50" th:text="${profile != null ? profile.name : user.username}">Nama User</h1>
+                <p class="text-xs text-slate-400 font-medium">Data data data data dengan juga saat ini praktikum PostgreSQL Docker.</p>
+            </div>
+            <div class="absolute inset-0 bg-radial from-white/5 to-transparent pointer-events-none"></div>
+        </div>
+
+        <div class="p-8 lg:p-10 space-y-6">
+
+            <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+                <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400">Identity Matrix Directory</h3>
+                <div class="flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-semibold bg-slate-50 text-slate-600 border border-slate-200">
+                    <span class="w-1.5 h-1.5 rounded-full bg-slate-500 animate-pulse"></span>
+                    Synchronized
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+
+                <div class="flex gap-4 p-5 rounded-xl bg-slate-100/80 border border-slate-300/80 hover:bg-slate-100 transition duration-150">
+                    <div class="w-10 h-10 rounded-lg bg-white border border-slate-200 flex items-center justify-center shrink-0 shadow-2xs">
+                        <i data-lucide="user" class="w-4 h-4 text-slate-600"></i>
+                    </div>
+                    <div class="space-y-1 min-w-0 flex-1">
+                        <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Username Kredensial</span>
+                        <span class="text-sm font-bold text-slate-800 block truncate" th:text="${user.username}">-</span>
+                    </div>
+                </div>
+
+                <div class="flex gap-4 p-5 rounded-xl bg-slate-100/80 border border-slate-300/80 hover:bg-slate-100 transition duration-150">
+                    <div class="w-10 h-10 rounded-lg bg-white border border-slate-200 flex items-center justify-center shrink-0 shadow-2xs">
+                        <i data-lucide="shield-check" class="w-4 h-4 text-slate-600"></i>
+                    </div>
+                    <div class="space-y-1 min-w-0 flex-1">
+                        <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Otorisasi Hak Akses</span>
+                        <span class="text-xs font-bold px-2.5 py-1 rounded bg-slate-900 text-white inline-block mt-0.5">ROLE_USER</span>
+                    </div>
+                </div>
+
+                <div class="flex gap-4 p-5 rounded-xl bg-slate-100/80 border border-slate-300/80 hover:bg-slate-100 transition duration-150 md:col-span-2">
+                    <div class="w-10 h-10 rounded-lg bg-white border border-slate-200 flex items-center justify-center shrink-0 shadow-2xs">
+                        <i data-lucide="text-cursor-input" class="w-4 h-4 text-slate-600"></i>
+                    </div>
+                    <div class="space-y-1 min-w-0 flex-1">
+                        <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Nama Lengkap Terdaftar</span>
+                        <span class="text-sm font-bold text-slate-800 block" th:text="${profile != null ? profile.name : 'Belum diisi'}">-</span>
+                    </div>
+                </div>
+
+                <div class="flex gap-4 p-5 rounded-xl bg-slate-100/80 border border-slate-300/80 hover:bg-slate-100 transition duration-150 md:col-span-2">
+                    <div class="w-10 h-10 rounded-lg bg-white border border-slate-200 flex items-center justify-center shrink-0 shadow-2xs">
+                        <i data-lucide="map-pinned" class="w-4 h-4 text-slate-600"></i>
+                    </div>
+                    <div class="space-y-1 min-w-0 flex-1">
+                        <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Alamat Domisili</span>
+                        <span class="text-sm font-semibold text-slate-700 block leading-relaxed" th:text="${profile != null ? profile.alamat : 'Belum diisi'}">-</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</main>
+
+<script>
+    lucide.createIcons();
+</script>
+</body>
+</html>

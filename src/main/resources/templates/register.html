@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - Pertemuan 11</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-[#f8f9fa] text-slate-800 antialiased min-h-screen flex items-center justify-center p-6 lg:p-12">
+
+<div class="bg-white rounded-2xl border border-slate-200/90 shadow-xs w-full max-w-lg overflow-hidden">
+
+    <div class="bg-gradient-to-br from-slate-900 to-slate-800 p-8 text-center relative">
+        <div class="space-y-1.5 relative z-10">
+            <div class="w-10 h-10 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center text-white mx-auto mb-3 backdrop-blur-xs">
+                <i data-lucide="user-plus" class="w-5 h-5 text-slate-200"></i>
+            </div>
+            <h2 class="text-xl font-bold tracking-tight text-slate-50">Buat AKun</h2>
+            <p class="text-xs text-slate-400">Daftarkan data akun beserta informasi profil dasar Anda.</p>
+        </div>
+        <div class="absolute inset-0 bg-radial from-white/5 to-transparent pointer-events-none"></div>
+    </div>
+
+    <div class="p-8 space-y-6 bg-white">
+
+        <form th:action="@{/register}" th:object="${request}" method="POST" class="space-y-5">
+
+            <div class="space-y-4">
+                <span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest block border-b border-slate-100 pb-1">01 / Account Credentials</span>
+
+                <div class="space-y-1.5">
+                    <label class="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Username</label>
+                    <div class="relative flex items-center">
+                        <div class="absolute left-4 text-slate-400 pointer-events-none">
+                            <i data-lucide="user" class="w-4 h-4"></i>
+                        </div>
+                        <input type="text" th:field="*{username}" required
+                               class="w-full pl-11 pr-4 py-2.5 rounded-xl bg-slate-100/80 border border-slate-300/80 text-sm font-semibold text-slate-800 placeholder-slate-400 focus:outline-none focus:bg-slate-100 focus:border-slate-400 focus:ring-1 focus:ring-slate-400 transition duration-150"
+                               placeholder="Buat username baru">
+                    </div>
+                </div>
+
+                <div class="space-y-1.5">
+                    <label class="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Password</label>
+                    <div class="relative flex items-center">
+                        <div class="absolute left-4 text-slate-400 pointer-events-none">
+                            <i data-lucide="lock" class="w-4 h-4"></i>
+                        </div>
+                        <input type="password" th:field="*{password}" required
+                               class="w-full pl-11 pr-4 py-2.5 rounded-xl bg-slate-100/80 border border-slate-300/80 text-sm font-semibold text-slate-800 placeholder-slate-400 focus:outline-none focus:bg-slate-100 focus:border-slate-400 focus:ring-1 focus:ring-slate-400 transition duration-150"
+                               placeholder="••••••••">
+                    </div>
+                </div>
+            </div>
+
+            <div class="space-y-4 pt-1">
+                <span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest block border-b border-slate-100 pb-1">02 / Personal Information</span>
+
+                <div class="space-y-1.5">
+                    <label class="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Nama Lengkap</label>
+                    <div class="relative flex items-center">
+                        <div class="absolute left-4 text-slate-400 pointer-events-none">
+                            <i data-lucide="id-card" class="w-4 h-4"></i>
+                        </div>
+                        <input type="text" th:field="*{nama}" required
+                               class="w-full pl-11 pr-4 py-2.5 rounded-xl bg-slate-100/80 border border-slate-300/80 text-sm font-semibold text-slate-800 placeholder-slate-400 focus:outline-none focus:bg-slate-100 focus:border-slate-400 focus:ring-1 focus:ring-slate-400 transition duration-150"
+                               placeholder="Nama lengkap sesuai KTP/KTM">
+                    </div>
+                </div>
+
+                <div class="space-y-1.5">
+                    <label class="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Alamat Tinggal</label>
+                    <div class="relative flex items-start">
+                        <div class="absolute left-4 top-3.5 text-slate-400 pointer-events-none">
+                            <i data-lucide="map-pinned" class="w-4 h-4"></i>
+                        </div>
+                        <textarea th:field="*{alamat}" required rows="3"
+                                  class="w-full pl-11 pr-4 py-2.5 rounded-xl bg-slate-100/80 border border-slate-300/80 text-sm font-semibold text-slate-800 placeholder-slate-400 focus:outline-none focus:bg-slate-100 focus:border-slate-400 focus:ring-1 focus:ring-slate-400 transition duration-150 resize-none"
+                                  placeholder="Tuliskan alamat domisili lengkap anda"></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <button type="submit" class="w-full bg-slate-900 text-white font-semibold text-sm py-3 px-4 rounded-xl hover:bg-slate-800 focus:ring-2 focus:ring-slate-900/20 active:scale-[0.98] transition duration-150 shadow-xs cursor-pointer mt-4 block">
+                Finalisasi & Daftarkan Akun
+            </button>
+        </form>
+
+        <div class="border-t border-slate-100 pt-4 text-center">
+            <p class="text-xs text-slate-500 font-medium">
+                Sudah memiliki identitas terdaftar?
+                <a th:href="@{/login}" class="text-slate-900 font-bold hover:underline ml-1">Login di sini</a>
+            </p>
+        </div>
+
+    </div>
+</div>
+
+<script>
+    lucide.createIcons();
+</script>
+</body>
+</html>
