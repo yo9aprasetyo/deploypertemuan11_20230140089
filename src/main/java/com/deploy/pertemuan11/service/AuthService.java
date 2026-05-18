@@ -23,14 +23,14 @@ public class AuthService {
 
     public void register(RegisterRequest request) {
         User user = User.builder()
-                .id(UUID.randomUUID().toString())
+                .Id(UUID.randomUUID().toString())
                 .username(request.getUsername())
                 .password(passwordEncoder.encode(request.getPassword()))
                 .build();
 
         Profile profile = Profile.builder()
                 .id(UUID.randomUUID().toString())
-                .nama(request.getNama())
+                .name(request.getNama())
                 .alamat(request.getAlamat())
                 .user(user)
                 .build();
