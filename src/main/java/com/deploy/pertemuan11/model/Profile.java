@@ -17,7 +17,7 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 public class Profile {
     @Id
-    private String Id;
+    private String id;
     private String name;
     private String alamat;
     @OneToOne
